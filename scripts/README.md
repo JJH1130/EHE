@@ -61,12 +61,17 @@ Provincial/municipal relative-bias figures, and the Table S1 builder.
   average resident vs. the provincial area average, their ratio, and relative
   bias) from `data/results/ratio_pw.csv`.
 
-Note: `data/results/ratio_pw.csv` holds the output of the provincial
-overlap-ratio computation (population-weighted mean EHE frequency, ΣP·H/ΣP
-over 1km cells, divided by the area-average EHE frequency over heat-day
-raster cells in each province). The script that produced it (`ratio_pw.py`)
-was not saved before the working environment was reset and still needs to be
-re-created.
+Note: `data/results/ratio_pw.csv` is the output of the original provincial
+overlap-ratio computation (population-weighted mean EHE frequency, ΣP·H/ΣP over
+1km cells, divided by the area-average EHE frequency over heat-day raster cells
+in each province). The original script was not saved before the working
+environment was reset. `ratio_pw.py` is a re-implementation (cell-centre
+assignment of the 1km population grid and the native heat-day grid to the SIDO
+polygons); its output is `data/results/ratio_pw_recomputed.csv`. It agrees with
+the original to within about 1-3% but is not identical (province-boundary cell
+assignment differs), and the 2030 ratio ranks of Jeonnam and Gyeonggi/Chungnam
+swap, so the original CSV is the one used for Table S1 until the difference is
+resolved.
 
 ## `figures/` and `tables/`
 Final exports: Figure 3 bar chart (`fig2v2_gray`), earlier Figure 2/bias
