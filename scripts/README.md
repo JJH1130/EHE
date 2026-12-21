@@ -47,3 +47,29 @@ as `.docx` files. `build_table_cov.js` is the per-province covariance /
 provincial-bias table (exploratory; not used in the final paper). The
 others (`build_table.js`–`build_table5.js`) are earlier drafts of the
 paper's main results tables.
+
+## `provincial_bias/`
+Provincial/municipal relative-bias figures, and the Table S1 builder.
+- `aggregate.py` — aggregates the municipal/provincial population and
+  heat-day inputs (source of `data/results/*_methodB_2030.csv`).
+- `fig2_final.py`, `fig2_final_colab.py`, `fig2_bias_diverging.py` — earlier
+  bias figures (diverging / final versions).
+- `fig2_v2.py` — grayscale bar chart of relative bias for the nine provinces
+  (2030 and 2060) from `data/results/fig2_9do_final.csv`; this is the paper's
+  Figure 3. Run with `python fig2_v2.py gray`.
+- `build_table_s1.py` — builds Table S1 (mean EHE frequency experienced by the
+  average resident vs. the provincial area average, their ratio, and relative
+  bias) from `data/results/ratio_pw.csv`.
+
+Note: `data/results/ratio_pw.csv` holds the output of the provincial
+overlap-ratio computation (population-weighted mean EHE frequency, ΣP·H/ΣP
+over 1km cells, divided by the area-average EHE frequency over heat-day
+raster cells in each province). The script that produced it (`ratio_pw.py`)
+was not saved before the working environment was reset and still needs to be
+re-created.
+
+## `figures/` and `tables/`
+Final exports: Figure 3 bar chart (`fig2v2_gray`), earlier Figure 2/bias
+chart versions, the Figure 1 study-area/workflow drafts
+(`study_area_framework_v5`, superseded by the Illustrator version), and
+`tables/TableS1.docx`.
