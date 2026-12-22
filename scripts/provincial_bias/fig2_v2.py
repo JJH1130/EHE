@@ -1,4 +1,9 @@
+# Figure 3 (relative bias of municipal and provincial exposure vs. the 1km grid, nine provinces, 2030 and 2060).
+# Input: data/results/fig2_9do_final.csv  Output: figures/fig2v2_<variant>.png (600 dpi) and .pdf
+# Usage: python scripts/provincial_bias/fig2_v2.py gray   (or 'orig' for the colour variant)
 import csv, sys, numpy as np, matplotlib
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[2]  # repository root
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 plt.rcParams['font.family']='sans-serif'
@@ -6,7 +11,7 @@ plt.rcParams['font.sans-serif']=['Arial','Liberation Sans','Arimo','DejaVu Sans'
 plt.rcParams['axes.unicode_minus']=True
 plt.rcParams['pdf.fonttype']=42
 variant=sys.argv[1]
-rows=list(csv.DictReader(open('fig2_9do_final.csv',encoding='utf-8-sig')))
+rows=list(csv.DictReader(open(ROOT/'data'/'results'/'fig2_9do_final.csv',encoding='utf-8-sig')))
 nm={'강원도':'Gangwon-do','제주도':'Jeju-do','경기도':'Gyeonggi-do','경상남도':'Gyeongsangnam-do','경상북도':'Gyeongsangbuk-do','전라남도':'Jeollanam-do','전라북도':'Jeollabuk-do','충청남도':'Chungcheongnam-do','충청북도':'Chungcheongbuk-do'}
 for r in rows:
     r['name_en']=nm[r['sido']]
@@ -31,4 +36,5 @@ for ax,p,t in zip(axes,['30','60'],['(a) 2030','(b) 2060']):
 axes[0].set_yticks(y); axes[0].set_yticklabels([r['name_en'] for r in rows],fontsize=18)
 axes[0].legend(loc='lower left',fontsize=14,frameon=True)
 plt.tight_layout()
-plt.savefig(f'fig2v2_{variant}.png',dpi=300,bbox_inches='tight'); plt.savefig(f'fig2v2_{variant}.pdf',bbox_inches='tight')
+out=ROOT/'figures'; out.mkdir(exist_ok=True)
+plt.savefig(out/f'fig2v2_{variant}.png',dpi=600,bbox_inches='tight'); plt.savefig(out/f'fig2v2_{variant}.pdf',bbox_inches='tight')
