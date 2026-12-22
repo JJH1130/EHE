@@ -49,29 +49,18 @@ others (`build_table.js`–`build_table5.js`) are earlier drafts of the
 paper's main results tables.
 
 ## `provincial_bias/`
-Provincial/municipal relative-bias figures, and the Table S1 builder.
-- `aggregate.py` — aggregates the municipal/provincial population and
-  heat-day inputs (source of `data/results/*_methodB_2030.csv`).
-- `fig2_final.py`, `fig2_final_colab.py`, `fig2_bias_diverging.py` — earlier
-  bias figures (diverging / final versions).
-- `fig2_v2.py` — grayscale bar chart of relative bias for the nine provinces
-  (2030 and 2060) from `data/results/fig2_9do_final.csv`; this is the paper's
-  Figure 3. Run with `python fig2_v2.py gray`.
-- `build_table_s1.py` — builds Table S1 (mean EHE frequency experienced by the
-  average resident vs. the provincial area average, their ratio, and relative
-  bias) from `data/results/ratio_pw.csv`.
-
-Note: `data/results/ratio_pw.csv` is the output of the original provincial
-overlap-ratio computation (population-weighted mean EHE frequency, ΣP·H/ΣP over
-1km cells, divided by the area-average EHE frequency over heat-day raster cells
-in each province). The original script was not saved before the working
-environment was reset. `ratio_pw.py` is a re-implementation (cell-centre
-assignment of the 1km population grid and the native heat-day grid to the SIDO
-polygons); its output is `data/results/ratio_pw_recomputed.csv`. It agrees with
-the original to within about 1-3% but is not identical (province-boundary cell
-assignment differs), and the 2030 ratio ranks of Jeonnam and Gyeonggi/Chungnam
-swap, so the original CSV is the one used for Table S1 until the difference is
-resolved.
+Provincial/municipal relative bias for the nine provinces, the overlap ratio, and
+Table S1 / Figure 3. See `docs/ANALYSIS_NOTES.md` for definitions and decisions.
+- `recompute_from_zonal.py` — computes grid exposure, average-resident vs. area-average
+  EHE frequency, their ratio, and provincial/municipal relative bias from the ArcGIS
+  zonal tables in `data/arcgis_zonal/` (17 SIDO zones). Writes `data/results/ratio_pw.csv`
+  and `data/results/fig2_9do_final.csv`. **Source of the final numbers.**
+- `fig2_v2.py` — grayscale bar chart of relative bias for the nine provinces (2030 and
+  2060) from `data/results/fig2_9do_final.csv`; this is the paper's Figure 3.
+  Run with `python fig2_v2.py gray`.
+- `build_table_s1.py` — builds Table S1 (docx) from `data/results/ratio_pw.csv`.
+- `aggregate.py`, `fig2_final.py`, `fig2_final_colab.py`, `fig2_bias_diverging.py` —
+  earlier aggregation and figure scripts (superseded).
 
 ## `figures/` and `tables/`
 Final exports: Figure 3 bar chart (`fig2v2_gray`), earlier Figure 2/bias

@@ -1,8 +1,9 @@
-# Builds Table S1 (docx) from data/results/ratio_pw.csv, reusing the Table 1 formatting
-# of Tables_EHE.docx. Expects an unzipped copy of that reference docx in ./x/ and
-# writes the result into ./build/ (zip it to get the .docx). Adjust the paths below.
+# Builds Table S1 (docx) from data/results/ratio_pw.csv (written by recompute_from_zonal.py),
+# reusing the Table 1 formatting of Tables_EHE.docx. Run from the repository root. Expects an
+# unzipped copy of that reference docx in ./x/ and writes the result into ./build/ (zip the
+# contents of ./build/ to get the .docx). Adjust the paths below if needed.
 import csv,re,shutil,os
-rows=list(csv.DictReader(open('/mnt/user-data/uploads/e6f33756-ratio_pw.csv',encoding='utf-8-sig')))
+rows=list(csv.DictReader(open('data/results/ratio_pw.csv',encoding='utf-8-sig')))
 en={'강':'Gangwon-do','전북':'Jeollabuk-do'}
 def name(k):
     for pre,n in [('강원','Gangwon-do'),('전라북','Jeollabuk-do'),('전북','Jeollabuk-do'),('경상북','Gyeongsangbuk-do'),('경북','Gyeongsangbuk-do'),('충청북','Chungcheongbuk-do'),('충북','Chungcheongbuk-do'),('제주','Jeju-do'),('경기','Gyeonggi-do'),('전라남','Jeollanam-do'),('전남','Jeollanam-do'),('충청남','Chungcheongnam-do'),('충남','Chungcheongnam-do'),('경상남','Gyeongsangnam-do'),('경남','Gyeongsangnam-do')]:
@@ -54,9 +55,9 @@ for n,(p,v) in enumerate(table):
 grid=''.join(f'<w:gridCol w:w="{w}"/>' for w in W)
 tbl=f'<w:tbl><w:tblPr><w:tblStyle w:val="Table1"/><w:tblW w:w="{sum(W)}" w:type="dxa"/><w:jc w:val="left"/><w:tblLayout w:type="fixed"/><w:tblLook w:val="0000"/></w:tblPr><w:tblGrid>{grid}</w:tblGrid>{rows_xml}</w:tbl>'
 cap='Table S1. Mean annual EHE frequency (days per year) experienced by the average resident and the provincial area average, their ratio, and relative bias of provincial exposure, for the nine provinces in 2030 and 2060.'
-note=('Note: The average resident’s EHE frequency is the population-weighted mean of EHE frequency across the 1km grid cells within each province (ΣP\u1d62H\u1d62/ΣP\u1d62, where P\u1d62 and H\u1d62 are the population and EHE frequency of cell i); the area average is the unweighted mean across all 1km cells with EHE data in the province. '
+note=('Note: The average resident’s EHE frequency is the population-weighted mean of EHE frequency across the 1km grid cells within each province (ΣP\u1d62H\u1d62/ΣP\u1d62, where P\u1d62 and H\u1d62 are the population and EHE frequency of cell i); the area average is the unweighted mean of EHE frequency across all heat-day raster cells in the province. '
  'Ratio = average resident ÷ area average. Relative bias is that of provincial exposure relative to the summed 1km grid exposure within each province. '
- 'Provinces are sorted by relative bias in 2030. Spearman’s ρ between the ratio and the magnitude of relative bias is 1.00 in 2030 and 0.98 in 2060.')
+ 'Provinces are sorted by relative bias in 2030.')
 d=open('x/word/document.xml',encoding='utf8').read()
 head=d[:d.find('<w:body>')+8]
 body=(f'<w:p><w:pPr><w:spacing w:after="120" w:lineRule="auto"/></w:pPr><w:r><w:t xml:space="preserve">{cap}</w:t></w:r></w:p>'
